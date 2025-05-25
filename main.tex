@@ -1,0 +1,334 @@
+\documentclass{beamer}
+
+\input{predefined}
+
+% []内为短标题, 主要用于在footline中显示无换行的标题(否则'\\'会被处理为',')
+\title[基于SINTEF主题的福州大学LaTeX幻灯片模板]{基于SINTEF主题的福州大学\\LaTeX幻灯片模板设计与实现}
+\subtitle{本科生毕业设计(论文)答辩}
+% \course{Master's Degree in Computer Science}
+\author{作者1、作者2}
+\supervisor{王教授}
+\institute{计算机与大数据学院\hspace{0.5em}\textbf{SOSD实验室}\cite{sosd_fzu}}
+\date{2025年5月}
+
+\begin{document}
+
+\maketitle
+
+\pdfnote{
+  这是测试的备注, 你可以使用
+  plana: http://iihm.imag.fr/blanch/software/osx-presentation macos的放映工具
+  planb: 我制作的https://github.com/yJader/pdf2pptx或其他类似工具来转为pptx进行支持备注的演讲者模式放映
+}
+\begin{frame}
+
+  本模板基于 \hrefcol{https://www.overleaf.com/latex/templates/sintef-presentation/jhbhdffczpnx}{SINTEF Presentation}，由 \hrefcol{mailto:federico.zenith@sintef.no}{Federico Zenith} 创建，并由 \hrefcol{https://github.com/TOB-KNPOB/Beamer-LaTeX-Themes}{Liu Qilong 的 Beamer-LaTeX-Themes} 衍生而来。
+
+  \vspace{\baselineskip}
+
+  样式的调整参考了 \hrefcol{https://github.com/FangWHao}{Wenhao Fang}, 和 \hrefcol{https://www.overleaf.com/latex/templates/sha-da-zhong-wen-mo-ban-xmu-beamer-template/pgmxmbvxgmqp}{Shutter Zor的厦大中文模板}。
+  \begin{itemize}
+    \item 感谢 \hrefcol{暂无}{xiyuan lei} 对美术设计提供的帮助
+  \end{itemize}
+
+  \vspace{\baselineskip}
+
+  下面是一个简要的介绍，说明如何使用 \LaTeX 及 beamer 宏包来制作幻灯片，内容基于 \hrefcol{mailto:federico.zenith@sintef.no}{Federico Zenith} 为 \hrefcol{https://www.overleaf.com/latex/templates/sintef-presentation/jhbhdffczpnx}{SINTEF Presentation} 编写的教程。
+
+  This template is released under \hrefcol{https://creativecommons.org/licenses/by-nc/4.0/legalcode}{Creative Commons CC BY 4.0} license
+
+\end{frame}
+
+\section{Introduction}
+
+\begin{frame}{Beamer for SINTEF slides}
+  \begin{itemize}
+    \item 我们假设您会使用 \LaTeX；如果您不会，
+          \hrefcol{http://en.wikibooks.org/wiki/LaTeX/}{您可以在这里学习}
+    \item Beamer 是 \LaTeX\ 中最流行且功能最强大的演示文稿文档类 (document classes) 之一
+    \item Beamer 也有详细的
+          \hrefcol{http://www.ctan.org/tex-archive/macros/latex/contrib/beamer/doc/beameruserguide.pdf}{用户手册 (user manual)}
+    \item 这里我们仅介绍最基本的功能，以便您快速上手
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Beamer vs. PowerPoint}
+  与 PowerPoint 相比，使用 \LaTeX\ 更好，因为：
+  \begin{itemize}
+    \item 它不是“所见即所得 (What-You-See-Is-What-You-Get)”，而是“所想即所得 (What-You-\emph{Mean}-Is-What-You-Get)”：\\
+          您编写内容，计算机负责排版 (typesetting)
+    \item 生成 \texttt{pdf}：没有字体 (fonts)、公式 (formulas)、程序版本 (program versions) 的问题
+    \item 更容易保持一致的样式 (style)、字体 (fonts)、高亮 (highlighting) 等
+    \item \TeX\ 中的数学排版 (Math typesetting) 是最好的：
+          \begin{equation*}
+            \mathrm{i}\,\hslash\frac{\partial}{\partial t} \Psi(\mathbf{r},t) =
+            -\frac{\hslash^2}{2\,m}\nabla^2\Psi(\mathbf{r},t)
+            + V(\mathbf{r})\Psi(\mathbf{r},t)
+          \end{equation*}
+
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Getting Started}
+  \framesubtitle{Selecting the SINTEF Theme}
+  要开始使用 \texttt{sintefbeamer}，请使用以下导言区 (preamble) 启动一个 \LaTeX\ 文档：
+  \begin{block}{Minimum SINTEF Beamer Document}
+    \verb|\documentclass{beamer}|\\
+    \verb|\usetheme{sintef}|\\
+    \verb|\begin{document}|\\
+    \verb|\begin{frame}{Hello, world!}|\\
+    \verb|\end{frame}|\\
+    \verb|\end{document}|\\
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Title page}
+  要设置一个典型的标题页 (title page)，您需要在导言区 (preamble) 调用一些命令：
+  \begin{block}{The Commands for the Title Page}
+    \begin{verbatim}
+\title{Sample Title}
+\subtitle{Sample subtitle}
+\author{First Author, Second Author}
+% \course{Master's Degree in Computer Science}
+\institute{Sample institute}
+\date{\today} % 也可以（滥）用于会议名称等 (conference name &c.)
+\end{verbatim}
+  \end{block}
+  然后您可以使用 \verb|\maketitle| 输出标题页。
+
+  要设置\textbf{背景图片 (background image)}，请在 \verb|\maketitle| 之前使用 \verb|\titlebackground| 命令；其唯一的参数是图形文件 (graphic file) 的名称（或路径）。
+
+  如果您使用\textbf{星号版本 (starred version)} \verb|\titlebackground*|，图像将被裁剪并显示在标题幻灯片的右侧分栏视图中。
+
+\end{frame}
+
+\begin{frame}[fragile]{Writing a Simple Slide}
+  \framesubtitle{It's really easy!}
+  \begin{itemize}[<+->]
+    \item 典型的幻灯片包含项目符号列表 (bulleted lists)
+    \item 这些列表可以逐条显示 (uncovered in sequence)
+  \end{itemize}
+  \begin{block}{Code for a Page with an Itemised List}<+->
+    \begin{verbatim}
+\begin{frame}{Writing a Simple Slide}
+  \framesubtitle{It's really easy!}
+  \begin{itemize}[<+->]
+    \item A typical slide has bulleted lists
+    \item These can be uncovered in sequence
+  \end{itemize}\end{frame}
+\end{verbatim}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Add reference}
+  \subtitle{使用biblatex包管理}
+  如下所示, 你可以查找biblatex包的相关信息来修改参考文献的打印方式(目前定义的是gb7714-2015)
+
+  \printbibliography
+
+\end{frame}
+
+\section{Personalization}
+
+\footlinecolor{sintefyellow}
+\begin{frame}[fragile]{Changing Slide Style}
+  \begin{itemize}
+    \item 您可以在\emph{导言区 (preamble) 中}通过 \verb|\themecolor{white}| (默认) 或 \verb|\themecolor{main}| 选择白色或\textit{主色 (maincolor)} \textbf{幻灯片样式 (slide style)}
+          \begin{itemize}
+            \item 您\emph{不应该}在文档内部更改这些：Beamer 不喜欢这样做
+            \item 如果您\emph{真的}必须这样做，您可能需要在幻灯片中添加 \verb|\usebeamercolor[fg]{normal text}|
+          \end{itemize}
+    \item 您可以使用 \verb|\footlinecolor{color}| 更改\textbf{页脚颜色 (footline colour)}
+          \begin{itemize}
+            \item 将命令放置在新的 \verb|frame| \emph{之前}
+            \item 有四种“官方”颜色 (official colors)：
+                  \testcolor{maincolor}、\testcolor{sintefyellow}、
+                  \testcolor{sintefgreen}、\testcolor{sintefdarkgreen}
+            \item 默认无页脚 (footline)；您可以使用 \verb|\footlinecolor{}| 恢复它
+            \item 其他颜色可能有效，但无法保证！
+            \item \emph{不应}与 \verb|maincolor| 主题 (theme) 一起使用！
+          \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Blocks}
+  \begin{columns}
+    \begin{column}{0.3\textwidth}
+      \begin{block}{Standard Blocks}
+        这些区块的颜色与页脚 (footline) 协调（在蓝色主题 (blue theme) 中为灰色）
+        \begin{verbatim}
+\begin{block}{title}
+content...
+\end{block}
+\end{verbatim}
+      \end{block}
+    \end{column}
+    \begin{column}{0.7\textwidth}
+      \begin{colorblock}[black]{sinteflightgreen}{Colour Blocks}
+        与左侧的类似，但是您可以选择颜色。文本 (Text) 默认是白色的，但您可以使用可选参数进行设置。
+        \small
+        \begin{verbatim}
+\begin{colorblock}[black]{sinteflightgreen}{title}
+content...
+\end{colorblock}
+\end{verbatim}
+      \end{colorblock}
+      颜色区块 (colour blocks) 的“官方”颜色 (official colours) 有：\testcolor{sinteflilla}、
+      \testcolor{maincolor}、\testcolor{sintefdarkgreen} 和
+      \testcolor{sintefyellow}。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\footlinecolor{}
+\begin{frame}[fragile]{Using Colours}
+  \begin{itemize}[<alert@2>]
+    \item 您可以使用 \verb|\textcolor{<color name>}{text}| 命令来使用颜色
+    \item 颜色在 \texttt{sintefcolor} 宏包 (package) 中定义：
+          \begin{itemize}
+            \item 主色 (Primary colours)：\testcolor{maincolor}(from 福大官网标题栏配色, 因为校徽颜色太亮了), 及其搭档 \testcolor{sintefgrey}
+            \item 三种绿色阴影 (shades of green)：\testcolor{sinteflightgreen}、 \testcolor{sintefgreen}、\testcolor{sintefdarkgreen}
+            \item 附加颜色 (Additional colours)：\testcolor{sintefyellow}、\testcolor{sintefpurple}、 \testcolor{sinteflilla}、\testcolor{xmucolor}(from 厦大中文模板XMU-Beamer-Template)
+                  \begin{itemize}
+                    \item 这些颜色可能有阴影——请参阅 \verb|sintefcolor| 文档 (documentation) 或 \hrefcol{https://sintef.sharepoint.com/sites/stottetjenester/%
+                            kommunikasjon/grafisk-profil-new/Sider/default.aspx}{SINTEF 档案手册 (SINTEF profile manual)}
+                  \end{itemize}
+          \end{itemize}
+    \item \emph{不要}滥用颜色：通常 \verb|\emph{}| 就足够了
+    \item 使用 \verb|\alert{}| 将 \alert<2->{焦点 (focus)} 吸引到某处
+    \item<2- | alert@2> 如果高亮过多，就等于没有高亮！
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Adding images}
+  \begin{columns}
+    \begin{column}{0.7\textwidth}
+      添加图像 (Adding images) 的方式与普通 \LaTeX\ 中类似：
+      \begin{block}{Code for Adding Images}
+        \begin{verbatim}
+\usepackage{graphicx}
+% ...
+\includegraphics[width=\textwidth]
+{assets/logo_RGB}
+\end{verbatim}
+      \end{block}
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      \includegraphics[width=\textwidth]
+      {FZU-assets/FZU-negative.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Splitting in Columns}
+  分栏 (Splitting the page) 很简单且常见；
+  通常，一侧是图片，另一侧是文本：
+  \begin{columns}
+    \begin{column}{0.6\textwidth}
+      这是第一栏
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      这是第二栏
+    \end{column}
+  \end{columns}
+  \begin{block}{Column Code}
+    \begin{verbatim}
+    \begin{columns}
+        \begin{column}{0.6\textwidth}
+            This is the first column
+        \end{column}
+        \begin{column}{0.3\textwidth}
+            And this the second
+        \end{column}
+        % There could be more!
+    \end{columns}
+    \end{verbatim}
+  \end{block}
+\end{frame}
+
+\begin{chapter}[
+  FZU-assets/FZU-background.pdf
+ ]{}{Special Slides}
+ \begin{itemize}
+   \item 章节幻灯片 (Chapter slides)
+   \item 侧边图片幻灯片 (Side-picture slides)
+ \end{itemize}
+\end{chapter}
+
+\footlinecolor{maincolor}
+\begin{frame}[fragile]{Chapter slides}
+  \begin{itemize}
+    \item 类似于 \verb|frame|，但有一些更多选项
+    \item 使用 \verb|\begin{chapter}[<image>]{<color>}{<title>}| 打开
+    \item 图像 (Image) 是可选的，颜色 (color) 和标题 (title) 是必需的
+    \item 有七种“官方”颜色 (official colours)：\testcolor{maincolor}、
+          \testcolor{sintefdarkgreen}、\testcolor{sintefgreen}、
+          \testcolor{sinteflightgreen}、\testcolor{sintefpurple}、\testcolor{sintefyellow}、
+          \testcolor{sinteflilla}。
+          \begin{itemize}
+            \item 奇怪的是，这些颜色比页脚 (footline) 的官方颜色\emph{更多}。
+            \item 将后续幻灯片的页脚 (footline) 更改为与章节幻灯片 (chapter slide) 相同的颜色，这可能仍然是一个不错的点缀。由您选择。
+          \end{itemize}
+    \item 否则，\verb|chapter| 的行为与 \verb|frame| 完全相同。
+  \end{itemize}
+\end{frame}
+\footlinecolor{}
+
+% \begin{sidepic}{XMU-assets/otherXMU.jpg}{Side-Picture Slides}
+\begin{sidepic}{FZU-assets/FZU-motto.pdf}{Side-Picture Slides}
+  \begin{itemize}
+    \item 使用 \\\texttt{$\backslash$begin\{sidepic\}\{<image>\}\{<title>\}} 打开
+    \item 否则，\texttt{sidepic} 的行为与 \texttt{frame} 完全相同
+  \end{itemize}
+\end{sidepic}
+
+
+\begin{frame}
+  \frametitle{Fonts}
+  \begin{itemize}
+    \item 字体的首要任务是清晰易读 (readable)
+    \item 有一些好的字体...
+          \begin{itemize}
+            \item {\textrm{仅在高分辨率投影仪 (high-definition projectors) 上使用衬线字体 (serif fonts)}}
+            \item {\textsf{其他情况下（或者如果您就是更喜欢）使用无衬线字体 (sans-serif fonts)}}
+          \end{itemize}
+    \item ...也有一些不太好的字体：
+          \begin{itemize}
+            \item {\texttt{切勿将等宽字体 (monospace) 用于普通文本}}
+            \item {\frakfamily 哥特体 (Gothic)、书法体 (calligraphic) 或怪异字体 (weird fonts)：应始终避免使用}
+          \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Look}
+  \begin{itemize}
+    \item 要插入带有标题和最后致谢的最终幻灯片，请使用 \verb|\backmatter|。
+          \begin{itemize}
+            \item 标题也会与作者姓名一起出现在页脚 (footlines) 中，您可以使用 \verb|\footlinepayoff| 更改此文本
+            \item 您可以使用 \verb|\backmatter[notitle]| 从最终幻灯片中移除标题
+          \end{itemize}
+    \item 宽高比 (aspect ratio) 默认为 16:9，您不应为旧投影仪将其更改为 4:3，因为将 16:9 的演示文稿完美转换为 4:3 的演示文稿在本质上是不可能的；间距 (spacings) \emph{将会}被打乱
+          \begin{itemize}
+            \item SINTEF 主题 (theme) 会覆盖传递给 \texttt{beamer} 类的 \texttt{aspectratio} 参数
+            \item 如果您\emph{真的}知道自己在做什么，请检查宏包代码 (package code) 并查找 \texttt{geometry} 类。
+          \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\section{Summary}
+
+\begin{frame}
+  \frametitle{Good Luck!}
+  \begin{itemize}
+    \item 介绍就到此为止！您现在应该了解得足够多了
+    \item 如果您有更正或建议，可以通过
+          \hrefcol{mailto:yjader@foxmail.com}{邮箱}
+          发送给我
+  \end{itemize}
+\end{frame}
+
+% 时有时无的LaTeX Error: Missing \begin{document}. (template.tex:2)原因可能是这里的参数问题, 待修复
+% 暂时的解决方案是编译时选择"Recompile from scratch"
+\backmatter[][Thank you for listening!\\ XD]
+
+\end{document}

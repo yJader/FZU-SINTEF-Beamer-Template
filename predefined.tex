@@ -1,0 +1,107 @@
+% 根据变量选择模板
+\usepackage{ifthen}
+% 定义更简短的比较命令 usage: \ifeq{\template}{a}
+\newcommand{\ifeq}[3]{\ifthenelse{\equal{#1}{#2}}{#3}{}}
+% 设置模板选择变量（可选值为 a 或 b）
+\newcommand{\template}{b}
+
+\usepackage[UTF8]{ctex}
+\usepackage{hyperref}
+% \usepackage[T1]{fontenc}
+% \usepackage{fontspec}   % 设置英文字体
+\usepackage[justification=centering]{caption}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,gbpub=false,bibstyle=gb7714-2015,citestyle=gb7714-2015,
+  gbpunctin=false,gbnamefmt=lowercase,
+]{biblatex}
+
+% other packages
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{amssymb} % For math symbols like \mathbb
+\usepackage{changepage}
+\usepackage{ragged2e} % 文本对齐(\justifying)
+
+\setCJKfamilyfont{song}{fonts/simsun.ttc}
+\newcommand{\song}{\CJKfamily{song}}    % 宋体   (simsun.ttc)
+
+\ifeq{\template}{a}{
+  %%%% --------------------------------------- %%%
+  %               模板a-FZU_Beamer                %
+  %%%% --------------------------------------- %%%
+  % FZU Beamer Theme - Ensure FZU_Beamer.sty is in the same directory or accessible
+  \usepackage{FZU_Beamer}
+  % ------------ defs ------------ 
+  \def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+  \def\env#1{\texttt{\color{blue}\footnotesize #1}}
+  \definecolor{deepblue}{rgb}{0,0,0.5}
+  \definecolor{deepred}{rgb}{0.6,0,0}
+  \definecolor{deepgreen}{rgb}{0,0.5,0}
+  \definecolor{halfgray}{gray}{0.55}
+
+  \lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},   % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+  }
+  % 默认字体不好看 尝试修改一下
+
+
+  \CJKfamily{zhpf}
+  \linespread{1.2}\selectfont % 将所有文本的行距设置为默认的 1.2 倍
+  \setmainfont{Arial}
+}
+\ifeq{\template}{b}{
+  %%%% --------------------------------------- %%%
+  %               模板b-sintef                %
+  %%%% --------------------------------------- %%%
+  \usetheme{sintef}
+  \usepackage{amsfonts,amsmath,oldgerm}
+  \usepackage{xeCJK}
+
+  \newcommand{\testcolor}[1]{\colorbox{#1}{\textcolor{#1}{test}}~\texttt{#1}}
+
+  \usefonttheme[onlymath]{serif}
+
+  % \titlebackground*{XMU-assets/XMU-logo-negative.png}
+  \titlebackground*{FZU-assets/FZU-background-negative.pdf}
+
+  \newcommand{\hrefcol}[2]{\textcolor{cyan}{\href{#1}{#2}}}
+}
+
+
+% ------------ 字体配置 ---------------
+% caption相关
+% \setbeamerfont{caption}{size=\footnotesize} % 字体大小
+\captionsetup{skip=5pt} % 缩小caption和主体的距离
+
+% 引用字体配置
+\addbibresource{ref.bib}
+% \AtBeginBibliography{
+%   \scriptsize % 或 \small, \scriptsize, \tiny 等，根据你的需求选择
+%   \CJKfamily{song} % 中文为宋体
+%   \setmainfont{Times New Roman} %文中英文为新罗马
+% }
+\renewcommand*{\bibfont}{%
+  \scriptsize
+  % 字体配置无效...
+  % \song
+  % \setmainfont{Times New Roman}
+}
+
+% 两段对齐
+\justifying
+\let\raggedright\justifying % 将\raggedright重定义为\justifying
+
+% ------------ 其他包 ------------ 
+% \usepackage[disable]{pdfcomment}
+\usepackage{pdfcomment}
+% http://iihm.imag.fr/blanch/software/osx-presentation/#install
+\newcommand{\pdfnote}[1]{\marginnote{\pdfcomment[icon=note]{#1}}}
+
+\usepackage{fontawesome5} % 图标
+
