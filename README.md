@@ -1,10 +1,14 @@
-# 基于sintef主题的福州大学LaTeX幻灯片模板
+# 基于sintef主题的福州大学LaTeX幻灯片模板 (FZU-SINTEF-Beamer-Template)
+
+> ~~其实是想写《基于sintef主题的福州大学LaTeX幻灯片模板设计与实现》的~~
 
 一个基于sintef主题的福州大学LaTeX幻灯片模板，适用于福州大学的学术报告、课程展示、毕业设计答辩等场合。
 
+TODO: overleaf模板尚未发布
+
 ## 模板特点
 
-- 基于 [SINTEF Presentation](https://www.overleaf.com/latex/templates/sintef-presentation/jhbhdffczpnx) 主题，融合福州大学校徽和品牌色系
+- 基于 [SINTEF Presentation](https://www.overleaf.com/latex/templates/sintef-presentation/jhbhdffczpnx) 主题，融合福州大学校徽和色系
 - 支持添加演讲备注，方便演讲者查看
 - 提供多种幻灯片布局：标准布局、章节页、侧边图片布局等
 - 美观的表格、图表和代码块样式
@@ -14,9 +18,26 @@
 
 ### 页面预览
 
-[编译文件](./preview.pdf)
+> [预览文件](./preview.pdf)
 
-注: 其中蓝色块是演讲者备注，实际演示时不会(不应该)显示。详见[关于演讲者视图](#关于演讲者视图)。
+<p align="center">
+  <img src="./README.assets/preview_page-0001.jpg" width="45%"/>
+  <img src="./README.assets/preview_page-0019.jpg" width="45%"/>
+</p>
+<p align="center">
+  <img src="./README.assets/preview_page-0012.jpg" width="45%"/>
+  <img src="./README.assets/preview_page-0002.jpg" width="45%"/>
+</p>
+
+- 注: 右上角蓝色块是演讲者备注，实际演示时不会(不应该)显示。详见[关于演讲者视图](#关于演讲者视图)。
+
+<p align="center">
+  <img src="./README.assets/preview_page-0020.jpg" width="45%"/>
+  <img src="./README.assets/preview_page-0021.jpg" width="45%"/>
+</p>
+<p align="center">
+  <img src="./README.assets/preview_page-0026.jpg" width="45%"/>
+</p>
 
 ## 快速开始
 
