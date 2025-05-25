@@ -12,6 +12,12 @@
 - 支持参考文献管理（使用biblatex包）
 - 遵循16:9宽屏幻灯片比例，适合现代演示环境
 
+### 页面预览
+
+[编译文件](./preview.pdf)
+
+注: 其中蓝色块是演讲者备注，实际演示时不会(不应该)显示。详见[关于演讲者视图](#关于演讲者视图)。
+
 ## 快速开始
 
 ### 基本结构
@@ -146,4 +152,4 @@
 
 本模板基于[SINTEF Presentation](https://www.overleaf.com/latex/templates/sintef-presentation/jhbhdffczpnx)，由[Federico Zenith](mailto:federico.zenith@sintef.no)创建，并参考了[Liu Qilong的Beamer-LaTeX-Themes](https://github.com/TOB-KNPOB/Beamer-LaTeX-Themes)和[Shutter Zor的厦大中文模板](https://www.overleaf.com/latex/templates/sha-da-zhong-wen-mo-ban-xmu-beamer-template/pgmxmbvxgmqp)。
 
-本模板在[Creative Commons CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)许可下发布。
+本模板延用[Shutter Zor的厦大中文模板](https://www.overleaf.com/latex/templates/sha-da-zhong-wen-mo-ban-xmu-beamer-template/pgmxmbvxgmqp)的许可方式，采用[Creative Commons CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)协议发布。
