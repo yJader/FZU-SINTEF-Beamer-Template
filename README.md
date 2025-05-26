@@ -4,7 +4,9 @@
 
 一个基于sintef主题的福州大学LaTeX幻灯片模板，适用于福州大学的学术报告、课程展示、毕业设计答辩等场合。
 
-TODO: overleaf模板尚未发布
+TODO:
+
+- 上传到overleaf模板
 
 ## 模板特点
 
@@ -172,5 +174,7 @@ TODO: overleaf模板尚未发布
 ## 致谢
 
 本模板基于[SINTEF Presentation](https://www.overleaf.com/latex/templates/sintef-presentation/jhbhdffczpnx)，由[Federico Zenith](mailto:federico.zenith@sintef.no)创建，并参考了[Liu Qilong的Beamer-LaTeX-Themes](https://github.com/TOB-KNPOB/Beamer-LaTeX-Themes)和[Shutter Zor的厦大中文模板](https://www.overleaf.com/latex/templates/sha-da-zhong-wen-mo-ban-xmu-beamer-template/pgmxmbvxgmqp)。
+
+感谢[Rebecca](https://github.com/Rebeccaxy)对美术设计提供的帮助。~~(0基础的figma教学)~~
 
 本模板延用[Shutter Zor的厦大中文模板](https://www.overleaf.com/latex/templates/sha-da-zhong-wen-mo-ban-xmu-beamer-template/pgmxmbvxgmqp)的许可方式，采用[Creative Commons CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)协议发布。
