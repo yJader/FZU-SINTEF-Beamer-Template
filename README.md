@@ -101,7 +101,7 @@ TODO:
 1. **macOS用户**：使用 [osx-presentation](http://iihm.imag.fr/blanch/software/osx-presentation)
    - 提供了演示者视图，可以显示PDF中的注释
 
-2. **所有平台**：使用 [pdf2pptx](https://github.com/yJader/pdf2pptx) 或其他类似工具
+2. **所有平台**：使用我实现的脚本 [pdf2pptx](https://github.com/yJader/pdf2pptx) 或其他类似工具
    - 将生成的PDF转换为PowerPoint格式，利用PowerPoint的演讲者模式显示备注
 
 ## 文件结构
