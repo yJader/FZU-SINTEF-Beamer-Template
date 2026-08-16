@@ -1,3 +1,5 @@
+
+
 # 基于sintef主题的福州大学LaTeX幻灯片模板 (FZU-SINTEF-Beamer-Template)
 
 > ~~其实是想写《基于sintef主题的福州大学LaTeX幻灯片模板设计与实现》的~~
@@ -177,7 +179,7 @@ TODO:
 
 感谢[Rebecca](https://github.com/Rebeccaxy)对美术设计提供的帮助。~~(0基础的figma教学)~~
 
-本模板延用[Shutter Zor的厦大中文模板](https://www.overleaf.com/latex/templates/sha-da-zhong-wen-mo-ban-xmu-beamer-template/pgmxmbvxgmqp)的许可方式，采用[Creative Commons CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)协议发布。
+本模板沿用[Shutter Zor的厦大中文模板](https://www.overleaf.com/latex/templates/sha-da-zhong-wen-mo-ban-xmu-beamer-template/pgmxmbvxgmqp)的许可方式，采用[Creative Commons CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)协议发布。
 
 ## 相关项目
 
